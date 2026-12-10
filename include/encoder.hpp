@@ -62,7 +62,7 @@ concept same = std::is_same_v<std::remove_cvref_t<X>, std::remove_cvref_t<Y>>;
 
 constexpr auto _ = helper {
   [](same<format::r> auto &&x) {
-    return shift_and_or(forward_tuple(0, 7, 25, 15, 20, 12), x);
+    return shift_and_or(forward_tuple(0, 7, 12, 15, 20, 25), x);
   },
   [](same<format::i> auto &&x) {
     return shift_and_or(forward_tuple(0, 7, 12, 15, 20), x);
@@ -74,9 +74,6 @@ constexpr auto _ = helper {
       forward_tuple(auto(x.opcode), imm_4_0, auto(x.funct3), auto(x.rs1), auto(x.rs2), imm_11_5));
   },
   [](same<format::b> auto &&x) {
-    if (x.imm & 0x1) [[unlikely]]
-     throw "instruction address misaligned";
-
     auto imm = static_cast<signed>(x.imm << 20) >> 20;
     auto sign = imm >> 31 & 1;
     auto imm_10_5 = imm >> 4 & 0x3F;
