@@ -1,4 +1,4 @@
-#include "../../encoder/encoder.hpp"
+#include "../../include/encoder.hpp"
 
 #include <vector>
 #include <iostream>
